@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ron Runs for Charity — Mockup</title>
+    <meta name="description"
+        content="Responsive homepage mockup for Ron Runs for Charity (hero video, about, partners, next event, testimonials, donate)." />
+    <style>
+        :root {
+            --deep: #0b2b45;
+            /* deep blue */
+            --accent: #ff6a3d;
+            /* orange */
+            --muted: #f4f7fa;
+            --card: #ffffff;
+            --text: #08304a;
+            --radius: 14px;
+            --max-width: 1100px;
+            --gap: 24px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            color: var(--text);
+            background: var(--muted);
+        }
+
+        a {
+            color: inherit
+        }
+
+        .container {
+            max-width: 64%;
+            margin: 0 auto;
+            padding: 0px
+        }
+
+        /* NAV */
+        header {
+            position: fixed;
+            left: 0;
+            right: 0;
+            top: 0;
+            z-index: 60
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 28px;
+            background: linear-gradient(180deg, rgba(11, 43, 69, 0.12), rgba(11, 43, 69, 0.04));
+            backdrop-filter: blur(4px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .logo img {
+            height: 90px
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            align-items: center
+        }
+
+        .nav-links a {
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .cta-donate {
+            background: #539496;
+            color: white;
+            padding: 10px 14px;
+            border-radius: 10px
+        }
+
+        .menu-toggle {
+            display: none;
+            padding: 8px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06)
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            height: 72vh;
+            min-height: 480px;
+            display: grid;
+            align-items: center
+        }
+
+        .hero video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.55)
+        }
+
+        .hero .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11, 43, 69, 0.15), rgba(11, 43, 69, 0.35));
+        }
+
+        .hero .content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            padding: 48px;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 72px);
+            line-height: 0.95;
+            margin: 0 0 12px;
+            font-weight: 800;
+            letter-spacing: 1px
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin: 0 0 20px;
+            opacity: 0.95
+        }
+
+        .hero .btns {
+            display: flex;
+            justify-content: center;
+            gap: 14px
+        }
+
+        .btn {
+            padding: 14px 22px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none
+        }
+
+        .btn-primary {
+            background: #539496;
+            color: white
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.06)
+        }
+
+        /* MAIN LAYOUT */
+        main {
+            padding-top: 28px
+        }
+
+        section {
+            padding: 72px 0
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 8px 30px rgba(11, 43, 69, 0.06)
+        }
+
+        /* About */
+        .about {
+            display: grid;
+            grid-template-columns: 2fr 1.1fr;
+            gap: var(--gap);
+            align-items: center
+        }
+
+        .about .photo {
+            border-radius: 14px;
+            overflow: hidden
+        }
+
+        .about img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        .about h2 {
+            font-size: 40px;
+            margin: 0 0 12px
+        }
+
+        .values {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 14px
+        }
+
+        .pill {
+            background: rgba(11, 43, 69, 0.04);
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-weight: 600
+        }
+
+        /* Partners */
+        /* .partners {
+            display: flex;
+            align-items: center;
+            gap: 24px
+        }
+
+        .partners .list {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap
+        }
+
+        .partners img {
+            height: 44px;
+            object-fit: contain;
+            background: white;
+            padding: 6px;
+            border-radius: 8px
+        } */
+
+        /* Next Event - race lap style */
+        .event-grid {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 28px;
+            align-items: start
+        }
+
+        .event-card {
+            position: relative
+        }
+
+        .event-card .meta {
+            background: var(--deep);
+            color: white;
+            padding: 18px;
+            border-radius: 12px
+        }
+
+        .track-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .track {
+            width: 100%;
+            max-width: 420px
+        }
+
+        /* create stylized track using svg in markup */
+
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: center
+        }
+
+        .testimonials .quote {
+            font-size: 18px;
+            line-height: 1.5
+        }
+
+        .testimonials .meta {
+            margin-top: 12px;
+            font-weight: 700
+        }
+
+        /* Donate */
+        .donate {
+            background: linear-gradient(90deg, var(--deep), #123852);
+            color: white;
+            padding: 34px;
+            border-radius: 16px;
+            display: flex;
+            gap: 20px;
+            align-items: center
+        }
+
+        .donate form {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        input[type=number] {
+            padding: 12px;
+            border-radius: 10px;
+            border: 0;
+            min-width: 120px
+        }
+
+        .donate .donate-cta {
+            background: #539496;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: 700
+        }
+
+        /* Footer */
+        footer {
+            padding: 36px 0;
+            color: #0b2b45
+        }
+
+        .footer-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        /* Responsive */
+        @media(max-width:980px) {
+            .about {
+                grid-template-columns: 1fr
+            }
+
+            .event-grid {
+                grid-template-columns: 1fr
+            }
+
+            .testimonials {
+                grid-template-columns: 1fr
+            }
+
+            .nav-links {
+                display: none
+            }
+
+            .menu-toggle {
+                display: block
+            }
+
+            header {
+                position: fixed;
+                width: 100%
+            }
+
+            .container {
+                padding: 18px
+            }
+
+            .hero {
+                height: 58vh;
+                min-height: 420px
+            }
+        }
+
+        @media(max-width:560px) {
+            .hero h1 {
+                font-size: 28px
+            }
+
+            .hero p {
+                font-size: 15px
+            }
+
+            .btn {
+                padding: 10px 14px
+            }
+        }
+
+        /* #partners img {
+            filter: grayscale(100%);
+            transition: all 0.3s ease;
+        }
+
+        #partners img:hover {
+            filter: grayscale(0);
+            transform: scale(1.05);
+        } */
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="nav container">
+            <div class="logo"><img src="assets/logo.png" alt="logo" />
+            </div>
+            <nav class="nav-links">
+                <a href="#about">About</a>
+                <a href="#partners">Partners</a>
+                <a href="#event">Event</a>
+                <a class="cta-donate" href="#donate">Donate</a>
+            </nav>
+            <button class="menu-toggle" aria-label="Toggle menu" onclick="toggleMenu(this)">☰</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <video id="heroVideo" autoplay muted loop playsinline>
+            <source src="assets/Ron Reid's 77th Birthday Run for Charity!.mp4" type="video/mp4">
+            <!-- fallback image -->
+        </video>
+        <div class="overlay"></div>
+        <div class="content container">
+            <h1>EVERY MILE MATTERS</h1>
+            <p>Join Ron in running for change — raising funds and awareness for life‑changing causes.</p>
+            <div class="btns">
+                <a class="btn btn-primary" href="#donate">Donate Now</a>
+                <a class="btn btn-ghost" href="#about">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section id="about">
+            <div class="about">
+                <div class="photo card"><img src="assets/ab.png" alt="Ron running"></div>
+                <div>
+                    <h2>WHO WE ARE</h2>
+                    <p style="font-size:19px;">
+                        Ron Runs for Charity transforms each run into a force for good — supporting people, animals, and
+                        communities in need. Through endurance, dedication, and community, we make every mile count.
+                        <br><br>
+                        What began as one man’s personal challenge has grown into a movement that inspires others to run
+                        with purpose. Every step we take helps raise awareness, spark compassion, and drive meaningful
+                        change — from empowering children and supporting veterans to caring for animals and funding
+                        medical research.
+                        <!-- <br><br>
+                        Together, we believe that running isn’t just about crossing a finish line — it’s about creating
+                        a lasting impact with every stride. -->
+                    </p>
+                    <div class="values">
+                        <span class="pill">Passion</span>
+                        <span class="pill">Impact</span>
+                        <span class="pill">Community</span>
+                        <span class="pill">Transparency</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+        <section id="partners" style="background:#fafafa;padding:60px 0;border-radius: 10px;">
+            <div style="max-width:1200px;margin:auto;text-align:center;">
+                <h2 style="font-size:40px;font-weight:700;color:#08304a;margin-bottom:10px;">
+                    Our Trusted Partners
+                </h2>
+                <p style="font-size:16px;color:#555;margin-bottom:40px;">
+                    Together we raise funds for these amazing organizations
+                </p>
+
+                <div style="display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:60px;">
+                    <img src="assets/ADA85_logo_full_RGB_0.jpg" alt="American Diabetes Association"
+                        style="height:50px;object-fit:contain;">
+                    <img src="assets/NORD_Logo-with-tag_Wide_Print_RGB-01.jpg" alt="JDRF"
+                        style="height:50px;object-fit:contain;">
+                    <img src="assets/RunningStrong-Logo-e1680643201186.jpg" alt="Canine Companions"
+                        style="height:50px;object-fit:contain;">
+                    <img src="assets/download (2).png" alt="Canine Companions" style="height:60px;object-fit:contain;">
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+
+        <!-- 
+        <section id="partners" style="background:#fff;padding:60px 0;">
+            <div
+                style="max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:40px;">
+
+             
+                <div style="flex:1 1 480px;">
+                    <h2 style="font-size:28px;font-weight:700;color:#082633;margin-bottom:8px;">OUR TRUSTED PARTNERS
+                    </h2>
+                    <p style="font-size:16px;color:#333;margin-bottom:28px;">Together we raise funds for these amazing
+                        organisations</p>
+                    <div style="display:flex;align-items:center;gap:40px;flex-wrap:wrap;">
+                        <img src="https://via.placeholder.com/150x60?text=Partner+1" alt="Partner 1"
+                            style="height:50px;object-fit:contain;">
+                        <img src="https://via.placeholder.com/150x60?text=Partner+2" alt="Partner 2"
+                            style="height:50px;object-fit:contain;">
+                        <img src="https://via.placeholder.com/150x60?text=Partner+3" alt="Partner 3"
+                            style="height:50px;object-fit:contain;">
+                        <img src="https://via.placeholder.com/150x60?text=Partner+4" alt="Partner 4"
+                            style="height:50px;object-fit:contain;">
+                    </div>
+                </div>
+
+    
+                <div style="position:relative;width:420px;height:160px;flex-shrink:0;">
+                     <div
+                        style="position:absolute;inset:0;border-radius:120px;background:linear-gradient(90deg,#ff6a3d,#ff914d);padding:18px;">
+              
+                        <div
+                            style="width:100%;height:100%;border-radius:120px;background:#fff;padding:16px;display:flex;align-items:center;justify-content:center;">
+                      
+                            <div
+                                style="background:#ff6a3d;color:#fff;font-weight:700;padding:16px 42px;border-radius:80px;display:flex;align-items:center;gap:8px;font-size:22px;">
+                                NEXT EVENT 🏁
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section> -->
+
+
+
+
+
+
+
+
+
+
+        <section
+            style="display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:center;padding:60px 10%;font-family:'Poppins',sans-serif;">
+
+            <!-- Left Image + Event Info -->
+            <div
+                style="flex:1 1 400px;max-width:480px;border-radius:12px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+                <img src="assets/vlcsnap-2025-10-20-16h31m02s133.png" alt="Running Event"
+                    style="width:100%;display:block;object-fit:cover;">
+
+                <div style="background:#002B5B;color:#fff;padding:30px;">
+                    <h2 style="margin:0;font-size:28px;font-weight:700; font-family: Inter;">October 14, 2025
+                    </h2>
+                    <p
+                        style="margin:5px 0 20px;font-weight:500;font-size:16px;letter-spacing:0.5px;font-family: inter;">
+                        Oregon, OR</p>
+                    <p style="color:#c7d3e3;line-height:1.6;font-size:15px; font-family: Inter;">
+                        Join us on October 14, 2025, in New York City for a remarkable day of purpose and passion.
+                        Ron Runs for Charity brings together runners, supporters, and changemakers to make every mile
+                        meaningful.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Content -->
+            <div style="flex:1 1 400px;max-width:520px;">
+                <h2 style="color:#002B5B;font-size:40px;margin-bottom:15px;line-height:1.2; font-family: Inter;">WHAT
+                    OUR<br>SUPPORTERS SAY
+                </h2>
+                <p style="font-size:17px;color:#333;line-height:1.7;margin-bottom:25px; font-family: Inter;">
+                    “Running alongside Ron showed me how passion and purpose can unite people.
+                    Every mile reminded me we can make a difference.”
+                </p>
+                <div style="display:flex;gap:15px;margin-bottom:50px;">
+                    <a href="#"
+                        style="background:#539496;color:#fff;padding:12px 24px;border-radius:6px;font-weight:600;text-decoration:none;font-family: Inter;">REGISTER
+                        NOW</a>
+                    <a href="#"
+                        style="background:#002B5B;color:#fff;padding:12px 24px;border-radius:6px;font-weight:600;text-decoration:none;font-family: Inter;">DONATE
+                        TO EVENT</a>
+                </div>
+
+                <h2 style="color:#002B5B;font-size:32px;line-height:1.2;font-family: Inter;">DONATE & MAKE<br>A
+                    DIFFERENCE</h2>
+            </div>
+
+        </section>
+        <!-- 3-Photo Per Slide Carousel Section -->
+        <section style="padding:60px 0;font-family:'Inter',sans-serif;">
+            <div style="max-width:1200px;margin:auto;text-align:center;">
+                <h2 style="font-size:36px;color:#002B5B;font-weight:700;margin-bottom:40px;">
+                    Event Memories
+                </h2>
+
+                <div class="carousel-container" style="position:relative;overflow:hidden;">
+                    <div class="carousel-track" style="display:flex;transition:transform 0.6s ease-in-out;width:100%;">
+
+                        <!-- Slide 1 -->
+                        <div class="carousel-slide" style="display:flex;justify-content:center;gap:20px;flex:1 0 100%;">
+                            <img src="assets/ron 1st marathon.png" alt="Run Photo 1"
+                                style="width:30%;height:500px;object-fit:cover;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+                            <img src="assets/2nd ron.png" alt="Run Photo 2"
+                                style="width:30%;height:500px;object-fit:cover;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+                            <img src="assets/3rd ron.png" alt="Run Photo 3"
+                                style="width:30%;height:500px;object-fit:cover;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="carousel-slide" style="display:flex;justify-content:center;gap:20px;flex:1 0 100%;">
+                            <img src="assets/4th ron.png" alt="Run Photo 4"
+                                style="width:30%;height:500px;object-fit:cover;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+                            <img src="assets/5th.png" alt="Run Photo 5"
+                                style="width:30%;height:500px;object-fit:cover;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+                            <img src="assets/6TH.png" alt="Run Photo 6"
+                                style="width:30%;height:500px;object-fit:cover;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <button class="prev"
+                        style="position:absolute;top:50%;left:20px;transform:translateY(-50%);background:#539496;color:#fff;border:none;padding:10px 15px;border-radius:50%;cursor:pointer;font-size:18px;">
+                        ❮
+                    </button>
+                    <button class="next"
+                        style="position:absolute;top:50%;right:20px;transform:translateY(-50%);background:#539496;color:#fff;border:none;padding:10px 15px;border-radius:50%;cursor:pointer;font-size:18px;">
+                        ❯
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <script>
+            const track = document.querySelector('.carousel-track');
+            const slides = Array.from(document.querySelectorAll('.carousel-slide'));
+            const nextBtn = document.querySelector('.next');
+            const prevBtn = document.querySelector('.prev');
+            let index = 0;
+
+            function updateCarousel() {
+                track.style.transform = `translateX(-${index * 100}%)`;
+            }
+
+            nextBtn.addEventListener('click', () => {
+                index = (index + 1) % slides.length;
+                updateCarousel();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                index = (index - 1 + slides.length) % slides.length;
+                updateCarousel();
+            });
+
+            // Auto-slide every 6 seconds
+            setInterval(() => {
+                index = (index + 1) % slides.length;
+                updateCarousel();
+            }, 6000);
+        </script>
+
+
+
+
+        <!-- PARTNERS SECTION -->
+
+
+        <!-- NEXT EVENT / TRACK SECTION -->
+
+
+
+
+        <section id="race-lap" style="background:#fafafa;padding:80px 20px;border-radius: 10px;">
+            <div
+                style="max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:60px;">
+
+                <!-- LEFT: Story Text -->
+                <div style="flex:1 1 500px;">
+                    <h2 style="font-size:40px;font-weight:700;color:#002B5B;margin-bottom:20px;">
+                        Running for a Cause
+                    </h2>
+                    <p style="font-size:17px;line-height:1.6;color:#333;margin-bottom:20px;">
+                        For the past <strong>40 consecutive years</strong>, <strong>Ron Reid</strong> has run
+                        <strong>1 lap for each year of his age</strong> — now that’s <strong>77 laps!</strong>
+                    </p>
+                    <p style="font-size:17px;line-height:1.6;color:#333;">
+                        He runs to raise funds for incredible organizations including the
+                        <strong>American Diabetes Association</strong>, <strong>JDRF Foundation</strong>,
+                        <strong>Puppies Behind Bars</strong>, and
+                        <strong>Running Strong for American Indian Youth</strong>.
+                    </p>
+                </div>
+
+                <!-- RIGHT: Race Track Visualization -->
+                <div style="flex:1 1 400px;display:flex;justify-content:center;align-items:center;">
+                    <svg viewBox="0 0 400 200" width="100%" max-width="400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="trackGradient" x1="0" x2="1">
+                                <stop offset="0%" stop-color="#539496" />
+                                <stop offset="100%" stop-color="#539496" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Outer gray track -->
+                        <path
+                            d="M50,100 a80,80 0 0 1 80,-80 h140 a80,80 0 0 1 80,80 a80,80 0 0 1 -80,80 h-140 a80,80 0 0 1 -80,-80 z"
+                            fill="none" stroke="#eee" stroke-width="20" stroke-linecap="round" />
+
+                        <!-- Teal animated lap progress -->
+                        <path id="progressTrack"
+                            d="M50,100 a80,80 0 0 1 80,-80 h140 a80,80 0 0 1 80,80 a80,80 0 0 1 -80,80 h-140 a80,80 0 0 1 -80,-80 z"
+                            fill="none" stroke="url(#trackGradient)" stroke-width="20" stroke-linecap="round"
+                            stroke-dasharray="628" stroke-dashoffset="628">
+                            <animate attributeName="stroke-dashoffset" from="628" to="125" dur="4s" fill="freeze" />
+                        </path>
+
+                        <!-- Moving runner indicator -->
+                        <circle r="10" fill="#539496">
+                            <animateMotion dur="4s" repeatCount="indefinite" rotate="auto">
+                                <mpath href="#progressTrack" />
+                            </animateMotion>
+                        </circle>
+
+                        <!-- Center Text -->
+                        <text x="50%" y="52%" text-anchor="middle" font-size="16" font-weight="700" fill="#539496"
+                            font-family="Inter">
+                            Running 77 Laps to Raise Funds
+                        </text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+        <!-- <section id="event">
+            <div class="event-grid">
+                <div class="event-card card">
+                    <img src="https://images.unsplash.com/photo-1549576490-b0b4831ef60a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=0f9a1c2f3f7d4fb8e2c57f6bcd7d753b"
+                        alt="race"
+                        style="width:100%;border-radius:12px;display:block;object-fit:cover;height:220px;margin-bottom:14px">
+                    <div class="meta">
+                        <div style="font-size:13px;opacity:0.9">MAY 20, 2024 • NEW YORK, NY</div>
+                        <h3 style="margin:8px 0 6px">Community Benefit Run — 5K & 10K</h3>
+                        <p style="margin:0 0 10px;opacity:0.95">Join us for our next charity run supporting partner
+                            organisations. Family-friendly, accessible route and volunteers on every mile.</p>
+                        <div style="display:flex;gap:10px">
+                            <a class="btn btn-primary" href="#">Register Now</a>
+                            <a class="btn btn-ghost" href="#donate">Donate to Event</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="margin-top:0">WHAT OUR SUPPORTERS SAY</h3>
+                    <div class="testimonials card" id="testiWrap">
+                        <div>
+                            <p class="quote">“Running alongside Ron showed me how passion and purpose can unite people.
+                                Every mile reminded me we can make a difference.”</p>
+                            <div class="meta">— Anna P., Volunteer Runner</div>
+                        </div>
+                        <div style="text-align:center">
+                            <img src="https://via.placeholder.com/380x220?text=Runners" alt="runners"
+                                style="width:100%;border-radius:10px;display:block" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+
+        <section id="donate">
+            <div class="donate">
+                <div style="flex:1">
+                    <h2 style="margin:0 0 8px">DONATE & MAKE A DIFFERENCE</h2>
+                    <p style="margin:0 0 12px;max-width:520px">Your donation fuels miles of hope. Even a small amount
+                        helps change lives. Choose an amount or type your own and click Donate.</p>
+                    <form onsubmit="event.preventDefault();openDonateToast()">
+                        <input type="number" id="amount" min="1" step="1" placeholder="Amount (USD)" />
+                        <button class="donate-cta" type="submit">Donate Now</button>
+                    </form>
+                </div>
+                <div style="width:220px;text-align:center">
+                    <div style="font-weight:700;margin-bottom:8px">Goal</div>
+                    <div style="font-size:18px;font-weight:800">$25,000</div>
+                    <div
+                        style="margin-top:10px;background:rgba(255,255,255,0.12);height:10px;border-radius:999px;overflow:hidden">
+                        <div id="goalBar"
+                            style="width:46%;height:100%;background:linear-gradient(90deg,#539496,#539496)"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="container">
+        <div class="footer-grid">
+            <div style="display:flex;gap:12px;align-items:center"><img src="assets/logo.png" width="100" height="100"
+                    alt="logo">
+                <div style="font-size: 20px;">Ron Runs for Charity<br><small>Helping communities one mile at a
+                        time</small></div>
+            </div>
+            <div style="display:flex;gap:16px;align-items:center">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+        <div style="margin-top:18px;opacity:0.85">© 2025 Ron Runs for Charity. All rights reserved.</div>
+    </footer>
+
+    <script>
+        // Mobile menu simple toggle (shows native nav as example)
+        function toggleMenu(btn) {
+            const nav = document.querySelector('.nav-links');
+            if (!nav) return;
+            if (nav.style.display === 'flex') { nav.style.display = 'none'; btn.textContent = '☰' }
+            else { nav.style.display = 'flex'; nav.style.flexDirection = 'column'; nav.style.background = 'white'; nav.style.position = 'absolute'; nav.style.right = '20px'; nav.style.top = '68px'; nav.style.padding = '12px'; nav.style.boxShadow = '0 8px 30px rgba(11,43,69,0.08)'; btn.textContent = '✕' }
+        }
+
+        // Fake donate toast
+        function openDonateToast() {
+            const amt = document.getElementById('amount').value || '25';
+            alert('Thank you! A simulated donation of $' + amt + ' has been received. (This is a mockup)');
+        }
+
+        // Simple testimonial rotate (if multiple were present)
+        (function () {
+            const testi = document.getElementById('testiWrap');
+            // This is left simple — swap content or animate as needed.
+        })();
+
+        // Pause hero video on small devices to save bandwidth
+        (function () {
+            const v = document.getElementById('heroVideo');
+            if (window.innerWidth < 680) { v.pause() } // mobile: pause by default
+        })();
+    </script>
+</body>
+
+</html>
